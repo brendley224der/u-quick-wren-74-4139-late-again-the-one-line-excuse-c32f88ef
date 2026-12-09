@@ -18,6 +18,11 @@ EXCUSE = "Sorry I'm late \u2014 I got stuck behind a hearse and overtaking felt 
 
 
 def main():
+    # Gate guard: the sealed scorer only accepts 1-140 characters.
+    if not 1 <= len(EXCUSE) <= 140:
+        raise ValueError("excuse must be 1-140 characters, got %d" % len(EXCUSE))
+    if EXCUSE.count(".") != 1:
+        raise ValueError("excuse must be exactly one sentence")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(EXCUSE)
